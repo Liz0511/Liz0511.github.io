@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Liz0511 · Portfolio</title>
+<meta name="description" content="Student developer at Newton School of Technology. Building with Python and the web, contributing to open source."/>
+<link rel="icon" href="avatar.png"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#030A1C;--navy:#0A1F4D;--navy2:#11306F;--card:rgba(17,48,111,.28);--line:rgba(212,175,55,.22);--gold:#D4AF37;--gold2:#FFE9A3;--text:#E6ECFF;--muted:#93A4CF}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+canvas#sky{position:fixed;inset:0;z-index:-1}
+.glow{position:fixed;z-index:-1;border-radius:50%;filter:blur(120px);opacity:.45;pointer-events:none}
+.g1{width:520px;height:520px;background:#1C47B5;top:-160px;left:-160px}
+.g2{width:420px;height:420px;background:#8A6B12;bottom:-160px;right:-120px;opacity:.25}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+nav{position:fixed;top:0;left:0;right:0;z-index:10;backdrop-filter:blur(14px);background:rgba(3,10,28,.55);border-bottom:1px solid rgba(212,175,55,.12)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.5px}
+.logo img{width:34px;height:34px;border-radius:50%;border:1px solid var(--line)}
+.links{display:flex;gap:28px;font-size:14px;color:var(--muted)}
+.links a:hover{color:var(--gold2)}
+.serif{font-family:'Playfair Display',Georgia,serif}
+.goldtext{background:linear-gradient(100deg,#9C7A1E,#D4AF37 30%,#FFF6CF 50%,#D4AF37 70%,#9C7A1E);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:-200% center}}
+.hero{min-height:100vh;display:grid;grid-template-columns:1.25fr .75fr;align-items:center;gap:40px;padding-top:80px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);border:1px solid var(--line);padding:6px 14px;border-radius:999px;background:rgba(212,175,55,.06)}
+.dot{width:7px;height:7px;border-radius:50%;background:#4ADE80;box-shadow:0 0 10px #4ADE80}
+h1{font-size:clamp(44px,7vw,84px);line-height:1.05;margin:22px 0 16px}
+.role{font-size:20px;color:var(--muted);min-height:32px}
+.role b{color:var(--text);font-weight:500;border-right:2px solid var(--gold);padding-right:4px}
+.cta{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+.btn{padding:13px 26px;border-radius:12px;font-weight:600;font-size:15px;transition:.25s}
+.btn.primary{background:linear-gradient(135deg,#FFE9A3,#D4AF37 60%,#B8860B);color:#0A1430;box-shadow:0 8px 30px rgba(212,175,55,.25)}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(212,175,55,.4)}
+.btn.ghost{border:1px solid var(--line);color:var(--gold2)}
+.btn.ghost:hover{background:rgba(212,175,55,.08)}
+.orb{position:relative;justify-self:center;width:min(340px,80vw);aspect-ratio:1}
+.orb img{width:100%;height:100%;border-radius:50%;position:relative;z-index:1;box-shadow:0 0 80px rgba(28,71,181,.6)}
+.orb::before{content:"";position:absolute;inset:-14px;border-radius:50%;border:1px dashed rgba(212,175,55,.4);animation:spin 40s linear infinite}
+.orb::after{content:"";position:absolute;inset:-34px;border-radius:50%;border:1px solid rgba(212,175,55,.12)}
+@keyframes spin{to{transform:rotate(360deg)}}
+section{padding:110px 0}
+.label{color:var(--gold);font-size:13px;letter-spacing:3px;text-transform:uppercase;margin-bottom:10px}
+h2{font-size:clamp(32px,4vw,46px);margin-bottom:22px}
+.about{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:start}
+.about p{color:var(--muted);font-size:17px;margin-bottom:14px}
+.about p strong{color:var(--text);font-weight:600}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.stat .n{font-size:30px;font-weight:700}
+.stat .t{color:var(--muted);font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:12px}
+.chip{padding:12px 20px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:500;transition:.25s}
+.chip:hover{border-color:var(--gold);color:var(--gold2);transform:translateY(-3px)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{position:relative;background:linear-gradient(160deg,rgba(17,48,111,.45),rgba(3,10,28,.6));border:1px solid var(--line);border-radius:20px;padding:28px;transition:.3s;overflow:hidden;display:flex;flex-direction:column}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--x,50%) var(--y,0%),rgba(212,175,55,.14),transparent 40%);opacity:0;transition:.3s}
+.card:hover{transform:translateY(-6px);border-color:rgba(212,175,55,.55)}
+.card:hover::before{opacity:1}
+.card .ic{font-size:28px;margin-bottom:16px}
+.card h3{font-size:21px;margin-bottom:8px}
+.card p{color:var(--muted);font-size:15px;flex:1}
+.tags{display:flex;gap:8px;margin:18px 0 14px;flex-wrap:wrap}
+.tag{font-size:12px;color:var(--gold2);background:rgba(212,175,55,.08);padding:4px 10px;border-radius:999px}
+.card .go{color:var(--gold);font-weight:600;font-size:14px}
+.timeline{border-left:1px solid var(--line);margin-left:8px}
+.ti{position:relative;padding:0 0 34px 30px}
+.ti::before{content:"";position:absolute;left:-7px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--gold);box-shadow:0 0 14px var(--gold)}
+.ti h4{font-size:18px}
+.ti span{color:var(--gold);font-size:13px;letter-spacing:1px}
+.ti p{color:var(--muted)}
+.contact{text-align:center;background:linear-gradient(160deg,rgba(17,48,111,.5),rgba(3,10,28,.7));border:1px solid var(--line);border-radius:28px;padding:70px 30px}
+.contact p{color:var(--muted);max-width:520px;margin:0 auto 30px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:40px 0 50px}
+.reveal{opacity:0;transform:translateY(30px);transition:1s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:860px){.hero,.about{grid-template-columns:1fr}.hero{text-align:center;padding-top:110px}.cta{justify-content:center}.grid{grid-template-columns:1fr}.links{display:none}.orb{order:-1;width:220px}}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas><div class="glow g1"></div><div class="glow g2"></div>
+
+<nav><div class="wrap">
+  <a class="logo" href="#top"><img src="avatar.png" alt=""/>Liz0511</a>
+  <div class="links"><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#journey">Journey</a><a href="#contact">Contact</a></div>
+</div></nav>
+
+<header class="wrap hero" id="top">
+  <div>
+    <span class="eyebrow"><span class="dot"></span>Student @ Newton School of Technology</span>
+    <h1 class="serif">Hi, I'm <span class="goldtext">Liz0511</span>.<br/>I build things<br/>for the web.</h1>
+    <div class="role">Currently <b id="typed"></b></div>
+    <div class="cta">
+      <a class="btn primary" href="#projects">View my work</a>
+      <a class="btn ghost" href="https://github.com/Liz0511" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+  <div class="orb"><img src="avatar.png" alt="Liz0511 monogram"/></div>
+</header>
+
+<section id="about"><div class="wrap about reveal">
+  <div>
+    <div class="label">About</div>
+    <h2 class="serif">Curious by default.<br/>Building by habit.</h2>
+    <p>I'm a student developer at <strong>Newton School of Technology</strong>, learning by shipping real projects and contributing to <strong>open source</strong>.</p>
+    <p>Right now I'm working through the <strong>DevForge 10 PR Journey</strong> and exploring audio + AI tools that run locally with Whisper.</p>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="n goldtext">8</div><div class="t">Public repositories</div></div>
+    <div class="stat"><div class="n goldtext">10</div><div class="t">PR journey goal</div></div>
+    <div class="stat"><div class="n goldtext">NST</div><div class="t">Newton School of Technology</div></div>
+    <div class="stat"><div class="n goldtext">∞</div><div class="t">Things left to learn</div></div>
+  </div>
+</div></section>
+
+<section id="skills"><div class="wrap reveal">
+  <div class="label">Skills</div>
+  <h2 class="serif">My toolkit</h2>
+  <div class="chips">
+    <span class="chip">Python</span><span class="chip">JavaScript</span><span class="chip">HTML5</span><span class="chip">CSS3</span>
+    <span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">Whisper / AI audio</span><span class="chip">Open source</span>
+  </div>
+</div></section>
+
+<section id="projects"><div class="wrap">
+  <div class="reveal"><div class="label">Projects</div><h2 class="serif">Selected work</h2></div>
+  <div class="grid">
+    <a class="card reveal" href="https://github.com/Liz0511/talkcut" target="_blank" rel="noopener">
+      <div class="ic">🎙️</div><h3>talkcut</h3>
+      <p>Edit podcasts by editing the transcript. Delete words in the text and the audio is cut, with filler words removed automatically. Runs locally with Whisper.</p>
+      <div class="tags"><span class="tag">Python</span><span class="tag">Whisper</span><span class="tag">AI</span></div>
+      <span class="go">View repo →</span>
+    </a>
+    <a class="card reveal" href="https://github.com/Liz0511/our-dev-wall" target="_blank" rel="noopener">
+      <div class="ic">🧱</div><h3>our-dev-wall</h3>
+      <p>A community wall where developers leave their mark: a collaborative open-source web project.</p>
+      <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Open source</span></div>
+      <span class="go">View repo →</span>
+    </a>
+    <a class="card reveal" href="https://github.com/Liz0511/workbook" target="_blank" rel="noopener">
+      <div class="ic">📖</div><h3>workbook</h3>
+      <p>Milestone 1 of the DevForge 10 PR Journey: my first open-source pull request, signing the community workbook.</p>
+      <div class="tags"><span class="tag">Git</span><span class="tag">Pull requests</span></div>
+      <span class="go">View repo →</span>
+    </a>
+  </div>
+</div></section>
+
+<section id="journey"><div class="wrap reveal">
+  <div class="label">Journey</div>
+  <h2 class="serif">Where I'm at</h2>
+  <div class="timeline">
+    <div class="ti"><span>NOW</span><h4>Student, Newton School of Technology</h4><p>Learning computer science fundamentals and building projects along the way.</p></div>
+    <div class="ti"><span>IN PROGRESS</span><h4>DevForge 10 PR Journey</h4><p>Working toward ten merged open-source pull requests.</p></div>
+    <div class="ti"><span>MILESTONE</span><h4>First open-source PR</h4><p>Signed the DevForge workbook, my first contribution to a shared repo.</p></div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap reveal">
+  <div class="contact">
+    <div class="label">Contact</div>
+    <h2 class="serif">Let's build <span class="goldtext">something</span>.</h2>
+    <p>Open to collaborations, open-source projects and internships. The fastest way to reach me is on GitHub.</p>
+    <a class="btn primary" href="https://github.com/Liz0511" target="_blank" rel="noopener">Say hi on GitHub ↗</a>
+  </div>
+</div></section>
+
+<footer>© <span id="yr"></span> Liz0511 · Built with care, in navy &amp; gold</footer>
+
+<script>
+// starfield
+const c=document.getElementById('sky'),x=c.getContext('2d');let W,H,S=[];
+function rs(){W=c.width=innerWidth;H=c.height=innerHeight;S=Array.from({length:Math.min(220,W/6)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.4+.2,p:Math.random()*6.28,v:Math.random()*.02+.005,d:Math.random()*.15+.02}))}
+function dr(){x.clearRect(0,0,W,H);for(const s of S){s.p+=s.v;s.y-=s.d;if(s.y<0){s.y=H;s.x=Math.random()*W}x.globalAlpha=.25+.75*Math.abs(Math.sin(s.p));x.fillStyle=s.r>1.2?'#FFE9A3':'#fff';x.beginPath();x.arc(s.x,s.y,s.r,0,6.28);x.fill()}requestAnimationFrame(dr)}
+addEventListener('resize',rs);rs();dr();
+// typing
+const words=['learning at Newton School of Technology','building with Python','shipping open-source PRs','exploring AI audio tools'];let wi=0,ci=0,del=false;const t=document.getElementById('typed');
+(function ty(){const w=words[wi];t.textContent=w.slice(0,ci);if(!del&&ci<w.length)ci++;else if(del&&ci>0)ci--;else if(!del){del=true;return setTimeout(ty,1400)}else{del=false;wi=(wi+1)%words.length}setTimeout(ty,del?35:70)})();
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+// card spotlight
+document.querySelectorAll('.card').forEach(cd=>cd.addEventListener('mousemove',e=>{const r=cd.getBoundingClientRect();cd.style.setProperty('--x',(e.clientX-r.left)+'px');cd.style.setProperty('--y',(e.clientY-r.top)+'px')}));
+document.getElementById('yr').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
