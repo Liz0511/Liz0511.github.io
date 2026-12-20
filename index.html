@@ -8,7 +8,7 @@
 <meta name="author" content="Liza Wilson Dsouza"/>
 <meta property="og:title" content="Liza Wilson Dsouza · Developer Portfolio"/>
 <meta property="og:description" content="Student developer from Goa. Python, web and open source."/>
-<meta property="og:image" content="https://liz0511.github.io/liza.jpg"/>
+<meta property="og:image" content="https://liz0511.github.io/avatar.png"/>
 <meta property="og:url" content="https://liz0511.github.io/"/>
 <meta name="theme-color" content="#040B1F"/>
 <link rel="icon" href="avatar.png"/>
@@ -104,6 +104,20 @@ h1 em{font-style:italic;color:var(--gold)}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes float{50%{transform:translateY(-10px)}}
 
+.emblem{background:radial-gradient(120% 80% at 50% 0%,#1A3C93 0%,#0B1E4E 45%,#06112E 100%);display:flex;align-items:center;justify-content:center}
+.emblem::after{display:none}
+.grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(212,175,55,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(212,175,55,.07) 1px,transparent 1px);background-size:34px 34px;mask-image:radial-gradient(circle at 50% 40%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(circle at 50% 40%,#000 30%,transparent 75%)}
+.mono-big{position:relative;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:clamp(130px,17vw,200px);line-height:1;color:var(--text);margin-top:-30%;letter-spacing:-6px;text-shadow:0 20px 60px rgba(0,0,0,.4);opacity:0;transform:translateY(20px);transition:1.4s var(--ease) .3s}
+.mono-big span{color:var(--gold)}
+.ready .mono-big{opacity:1;transform:none}
+.codecard{position:absolute;left:7%;right:7%;bottom:7%;background:rgba(4,11,31,.78);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:14px;padding:14px 16px 16px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;line-height:1.7;color:#C9D3F2;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.codecard pre{white-space:pre-wrap;word-break:break-word;font:inherit}
+.codecard .k{color:#8FB0FF}.codecard .s{color:var(--gold2)}
+.dots{display:flex;align-items:center;gap:6px;margin-bottom:10px}
+.dots i{width:9px;height:9px;border-radius:50%;background:#33406A}
+.dots i:first-child{background:var(--gold)}
+.dots b{margin-left:auto;font-weight:500;color:var(--muted);font-size:11px}
+section,header{scroll-margin-top:80px}
 /* marquee */
 .marquee{border-block:1px solid rgba(212,175,55,.14);padding:22px 0;overflow:hidden;background:rgba(7,20,51,.4)}
 .track{display:flex;gap:56px;width:max-content;animation:scroll 32s linear infinite}
@@ -250,7 +264,19 @@ footer a:hover{color:var(--gold2)}
   </div>
   <div class="portrait">
     <div class="ring"></div>
-    <div class="arch"><img src="liza.jpg" alt="Liza Wilson Dsouza looking out over a lake" width="900" height="1240"/></div>
+    <div class="arch emblem" role="img" aria-label="Liza Wilson Dsouza monogram">
+      <div class="grid-bg"></div>
+      <div class="mono-big">L<span>D</span></div>
+      <div class="codecard" aria-hidden="true">
+        <div class="dots"><i></i><i></i><i></i><b>liza.js</b></div>
+<pre><span class="k">const</span> liza = {
+  based: <span class="s">"Goa, India"</span>,
+  studying: <span class="s">"Newton School of Technology"</span>,
+  stack: [<span class="s">"Python"</span>, <span class="s">"JavaScript"</span>],
+  openTo: <span class="s">"internships"</span>
+};</pre>
+      </div>
+    </div>
     <svg class="stamp" viewBox="0 0 110 110" aria-hidden="true"><defs><path id="c" d="M55,55 m-42,0 a42,42 0 1,1 84,0 a42,42 0 1,1 -84,0"/></defs><text><textPath href="#c">BUILD · SHIP · LEARN · REPEAT ·</textPath></text></svg>
     <div class="badge"><span class="dot"></span><div><strong>Available</strong>for internships</div></div>
   </div>
@@ -363,7 +389,7 @@ setTimeout(type,3200);
 const fine=matchMedia('(pointer:fine)').matches;
 if(fine){const c=$('#cursor');addEventListener('mousemove',e=>c.style.transform=`translate(${e.clientX}px,${e.clientY}px)`);
  $$('.mag').forEach(el=>{el.addEventListener('mousemove',e=>{const r=el.getBoundingClientRect();el.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.25}px)`});el.addEventListener('mouseleave',()=>el.style.transform='')});
- const img=$('.arch img');addEventListener('scroll',()=>{if(scrollY<innerHeight)img.style.translate=`0 ${-scrollY*.06}px`},{passive:true});}
+}
 </script>
 </body>
 </html>
