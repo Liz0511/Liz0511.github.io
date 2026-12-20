@@ -96,7 +96,7 @@ h1 em{font-style:italic;color:var(--gold)}
 .ready .arch img{transform:scale(1)}
 .arch::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(4,11,31,.75))}
 .ring{position:absolute;inset:-18px;border-radius:999px 999px 34px 34px;border:1px dashed rgba(212,175,55,.35);pointer-events:none}
-.badge{position:absolute;left:-34px;bottom:46px;background:rgba(7,20,51,.82);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:16px;padding:14px 18px;display:flex;align-items:center;gap:12px;font-size:13px;animation:float 6s ease-in-out infinite}
+.badge{position:absolute;left:-34px;top:10%;background:rgba(7,20,51,.82);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:16px;padding:14px 18px;display:flex;align-items:center;gap:12px;font-size:13px;animation:float 6s ease-in-out infinite}
 .badge .dot{width:9px;height:9px;border-radius:50%;background:#4ADE80;box-shadow:0 0 12px #4ADE80}
 .badge strong{display:block;font-size:14px}
 .stamp{position:absolute;right:-30px;top:40px;width:110px;height:110px;animation:spin 22s linear infinite}
@@ -104,13 +104,13 @@ h1 em{font-style:italic;color:var(--gold)}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes float{50%{transform:translateY(-10px)}}
 
-.emblem{background:radial-gradient(120% 80% at 50% 0%,#1A3C93 0%,#0B1E4E 45%,#06112E 100%);display:flex;align-items:center;justify-content:center}
+.emblem{background:radial-gradient(120% 80% at 50% 0%,#1A3C93 0%,#0B1E4E 45%,#06112E 100%);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6%;padding:0 7% 8%}
 .emblem::after{display:none}
 .grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(212,175,55,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(212,175,55,.07) 1px,transparent 1px);background-size:34px 34px;mask-image:radial-gradient(circle at 50% 40%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(circle at 50% 40%,#000 30%,transparent 75%)}
-.mono-big{position:relative;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:clamp(130px,17vw,200px);line-height:1;color:var(--text);margin-top:-30%;letter-spacing:-6px;text-shadow:0 20px 60px rgba(0,0,0,.4);opacity:0;transform:translateY(20px);transition:1.4s var(--ease) .3s}
+.mono-big{position:relative;font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:clamp(96px,14vw,180px);line-height:.9;color:var(--text);letter-spacing:-6px;text-shadow:0 20px 60px rgba(0,0,0,.4);opacity:0;transform:translateY(20px);transition:1.4s var(--ease) .3s}
 .mono-big span{color:var(--gold)}
 .ready .mono-big{opacity:1;transform:none}
-.codecard{position:absolute;left:7%;right:7%;bottom:7%;background:rgba(4,11,31,.78);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:14px;padding:14px 16px 16px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;line-height:1.7;color:#C9D3F2;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.codecard{position:relative;width:100%;background:rgba(4,11,31,.78);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:14px;padding:14px 16px 16px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;line-height:1.7;color:#C9D3F2;box-shadow:0 20px 50px rgba(0,0,0,.45)}
 .codecard pre{white-space:pre-wrap;word-break:break-word;font:inherit}
 .codecard .k{color:#8FB0FF}.codecard .s{color:var(--gold2)}
 .dots{display:flex;align-items:center;gap:6px;margin-bottom:10px}
@@ -214,7 +214,7 @@ footer a:hover{color:var(--gold2)}
   .menu.open a{display:block;padding:16px 0;font-size:20px;font-family:'Cormorant Garamond',serif;color:var(--text);border-bottom:1px solid rgba(212,175,55,.1)}
   section{padding:96px 0}
   .skills{grid-template-columns:1fr}
-  .badge{left:-10px}.stamp{right:-14px;width:90px;height:90px}
+  .badge{left:-8px;top:7%;padding:10px 14px}.codecard{font-size:11px;padding:12px 13px}.stamp{right:-14px;width:90px;height:90px}
   .proj{grid-template-columns:1fr 54px;padding:32px 0}
   .proj:hover{padding-left:0}
   .proj .idx{display:none}
@@ -271,7 +271,7 @@ footer a:hover{color:var(--gold2)}
         <div class="dots"><i></i><i></i><i></i><b>liza.js</b></div>
 <pre><span class="k">const</span> liza = {
   based: <span class="s">"Goa, India"</span>,
-  studying: <span class="s">"Newton School of Technology"</span>,
+  school: <span class="s">"NST"</span>,
   stack: [<span class="s">"Python"</span>, <span class="s">"JavaScript"</span>],
   openTo: <span class="s">"internships"</span>
 };</pre>
