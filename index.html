@@ -53,6 +53,7 @@ nav.scrolled{background:rgba(4,11,31,.72);backdrop-filter:blur(16px);border-colo
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
 .brand{font-family:'Cormorant Garamond',serif;font-size:26px;font-style:italic;letter-spacing:.5px}
 .brand b{color:var(--gold);font-weight:600}
+.brand:focus{outline:none;background:none}.brand:focus-visible{outline:1px solid var(--gold);outline-offset:4px;border-radius:4px}
 .menu{display:flex;gap:34px;font-size:14px;color:var(--muted);list-style:none}
 .menu a{position:relative;padding:4px 0;transition:color .3s}
 .menu a::after{content:"";position:absolute;left:0;bottom:-2px;height:1px;width:0;background:var(--gold);transition:width .4s var(--ease)}
@@ -233,7 +234,7 @@ footer a:hover{color:var(--gold2)}
 
 <nav id="nav" aria-label="Main">
   <div class="wrap">
-    <a href="#top" class="brand">Liza <b>D.</b></a>
+    <a href="#top" class="brand">Liza<b>.</b></a>
     <ul class="menu" id="menu">
       <li><a href="#about">About</a></li>
       <li><a href="#skills">Skills</a></li>
