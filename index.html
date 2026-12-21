@@ -198,6 +198,31 @@ footer{border-top:1px solid var(--line);padding:30px 0;font-size:13px;color:var(
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 footer a:hover{color:var(--gold2)}
 
+
+/* interactive */
+#dots{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.emblem .codecard{z-index:2}
+.hint{position:absolute;top:53%;left:0;right:0;text-align:center;font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,.35);pointer-events:none;transition:opacity .6s}
+.hint.gone{opacity:0}
+#cursor{display:none}
+#dot{position:fixed;top:0;left:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#fff;mix-blend-mode:difference;pointer-events:none;z-index:80;transition:width .3s var(--ease),height .3s var(--ease),margin .3s var(--ease);display:none}
+#dot.big{width:64px;height:64px;margin:-32px 0 0 -32px}
+#peek{position:fixed;top:0;left:0;z-index:79;pointer-events:none;background:#0A0A0A;color:#fff;font-size:13px;font-weight:600;padding:10px 16px;border-radius:999px;opacity:0;transform:translate(-50%,-50%) scale(.6);transition:opacity .25s,transform .35s var(--ease);white-space:nowrap}
+#peek.on{opacity:1;transform:translate(-50%,-150%) scale(1)}
+@media (pointer:fine){#dot{display:block}body,a,button,input{cursor:none}}
+.term{background:#0A0A0A;color:#E5E5E5;border-radius:20px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.18);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px}
+.term-bar{display:flex;align-items:center;gap:7px;padding:14px 18px;border-bottom:1px solid #1F1F1F}
+.term-bar i{width:11px;height:11px;border-radius:50%;background:#333}.term-bar i:first-child{background:#fff}
+.term-bar span{margin-left:auto;font-size:12px;color:#777}
+.term-out{padding:18px 20px 6px;height:300px;overflow-y:auto;line-height:1.75;white-space:pre-wrap;word-break:break-word}
+.term-out .u{color:#fff}.term-out .m{color:#8A8A8A}.term-out a{text-decoration:underline;text-underline-offset:3px}
+.term-in{display:flex;gap:10px;align-items:center;padding:6px 20px 20px}
+.term-in .pr{color:#8A8A8A;white-space:nowrap}
+.term-in input{flex:1;background:none;border:0;outline:none;color:#fff;font:inherit;caret-color:#fff;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chips button{font:500 13px ui-monospace,Menlo,monospace;padding:9px 15px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--text);transition:.25s}
+.chips button:hover{background:#0A0A0A;color:#fff;border-color:#0A0A0A}
+@media (max-width:760px){.term{font-size:12.5px}.term-in .pr{display:none}.term-out{height:260px}}
 /* responsive */
 @media (max-width:980px){
   .hero{grid-template-columns:1fr;gap:70px;padding-top:130px;text-align:left}
@@ -230,7 +255,7 @@ footer a:hover{color:var(--gold2)}
 <a class="skip" href="#main">Skip to content</a>
 <div id="loader" aria-hidden="true"><div><div class="mono">L.</div><div class="bar"><i></i></div></div></div>
 <div class="noise"></div><div class="aura a1"></div><div class="aura a2"></div>
-<div id="cursor"></div><div id="progress"></div>
+<div id="cursor"></div><div id="dot"></div><div id="peek">View on GitHub ↗</div><div id="progress"></div>
 
 <nav id="nav" aria-label="Main">
   <div class="wrap">
@@ -240,6 +265,7 @@ footer a:hover{color:var(--gold2)}
       <li><a href="#skills">Skills</a></li>
       <li><a href="#work">Work</a></li>
       <li><a href="#journey">Journey</a></li>
+      <li><a href="#terminal">Terminal</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
     <a class="navcta" href="https://github.com/Liz0511" target="_blank" rel="noopener">GitHub ↗</a>
@@ -267,7 +293,7 @@ footer a:hover{color:var(--gold2)}
     <div class="ring"></div>
     <div class="arch emblem" role="img" aria-label="Liza Wilson Dsouza monogram">
       <div class="grid-bg"></div>
-      <div class="mono-big">L<span>D</span></div>
+      <canvas id="dots" aria-hidden="true"></canvas><div class="hint" aria-hidden="true">move your cursor here</div>
       <div class="codecard" aria-hidden="true">
         <div class="dots"><i></i><i></i><i></i><b>liza.js</b></div>
 <pre><span class="k">const</span> liza = {
@@ -355,8 +381,23 @@ footer a:hover{color:var(--gold2)}
   </div>
 </div></section>
 
+<section id="terminal"><div class="wrap">
+  <div class="head reveal">
+    <div><div class="num">05 · Terminal</div><h2>Ask me <em>anything</em></h2></div>
+    <p>Type a command, or tap one below. Try <b>help</b>.</p>
+  </div>
+  <div class="term reveal" id="term">
+    <div class="term-bar"><i></i><i></i><i></i><span>liza@portfolio: ~</span></div>
+    <div class="term-out" id="tout" aria-live="polite"></div>
+    <label class="term-in"><span class="pr">liza@portfolio:~$</span><input id="tin" autocomplete="off" spellcheck="false" aria-label="Terminal command"/></label>
+  </div>
+  <div class="chips reveal">
+    <button data-c="whoami">whoami</button><button data-c="skills">skills</button><button data-c="projects">projects</button><button data-c="open talkcut">open talkcut</button><button data-c="hire">hire</button><button data-c="clear">clear</button>
+  </div>
+</div></section>
+
 <section class="contact" id="contact"><div class="wrap">
-  <div class="num reveal">05 · Contact</div>
+  <div class="num reveal">06 · Contact</div>
   <h2 class="reveal d1">Let's build<br/><em class="gt">something.</em></h2>
   <p class="reveal d2">Open to internships, collaborations and open-source projects. The fastest way to reach me is on GitHub.</p>
   <a class="btn solid mag reveal d3" href="https://github.com/Liz0511" target="_blank" rel="noopener">Say hi on GitHub ↗</a>
@@ -391,6 +432,51 @@ const fine=matchMedia('(pointer:fine)').matches;
 if(fine){const c=$('#cursor');addEventListener('mousemove',e=>c.style.transform=`translate(${e.clientX}px,${e.clientY}px)`);
  $$('.mag').forEach(el=>{el.addEventListener('mousemove',e=>{const r=el.getBoundingClientRect();el.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.25}px)`});el.addEventListener('mouseleave',()=>el.style.transform='')});
 }
+// particle name
+(()=>{const cv=$('#dots');if(!cv)return;const ctx=cv.getContext('2d'),hint=$('.hint');let W,H,P=[],dpr=Math.min(2,devicePixelRatio||1),mx=-999,my=-999;
+function build(){const r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+ const o=document.createElement('canvas'),oc=o.getContext('2d');o.width=W;o.height=H;const fs=Math.min(W*.42,190);
+ oc.fillStyle='#fff';oc.textAlign='center';oc.textBaseline='middle';oc.font=`italic 600 ${fs}px "Cormorant Garamond", Georgia, serif`;oc.fillText('Liza',W/2,H*.36);
+ const d=oc.getImageData(0,0,W,H).data,gap=W<340?4:5;P=[];
+ for(let y=0;y<H;y+=gap)for(let x=0;x<W;x+=gap)if(d[(y*W+x)*4+3]>128)P.push({x:Math.random()*W,y:Math.random()*H,ox:x,oy:y,vx:0,vy:0});}
+function tick(){ctx.clearRect(0,0,W,H);ctx.fillStyle='#fff';const R=70;
+ for(const p of P){const dx=p.x-mx,dy=p.y-my,dd=dx*dx+dy*dy;if(dd<R*R){const f=(R*R-dd)/(R*R)*6,a=Math.atan2(dy,dx);p.vx+=Math.cos(a)*f;p.vy+=Math.sin(a)*f}
+  p.vx+=(p.ox-p.x)*.06;p.vy+=(p.oy-p.y)*.06;p.vx*=.82;p.vy*=.82;p.x+=p.vx;p.y+=p.vy;ctx.fillRect(p.x,p.y,1.8,1.8)}
+ requestAnimationFrame(tick)}
+function pt(e){const r=cv.getBoundingClientRect(),t=e.touches?e.touches[0]:e;mx=t.clientX-r.left;my=t.clientY-r.top;hint&&hint.classList.add('gone')}
+cv.addEventListener('pointermove',pt);cv.addEventListener('touchmove',pt,{passive:true});cv.addEventListener('pointerleave',()=>{mx=my=-999});
+(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{build();tick()});let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(build,200)});})();
+// blend cursor + project peek
+if(fine){const d=$('#dot'),pk=$('#peek');addEventListener('mousemove',e=>{d.style.translate=`${e.clientX}px ${e.clientY}px`;pk.style.left=e.clientX+'px';pk.style.top=e.clientY+'px'});
+ $$('a,button,.pill,input').forEach(el=>{el.addEventListener('mouseenter',()=>d.classList.add('big'));el.addEventListener('mouseleave',()=>d.classList.remove('big'))});
+ $$('.proj').forEach(el=>{el.addEventListener('mouseenter',()=>{pk.classList.add('on');d.style.opacity=0});el.addEventListener('mouseleave',()=>{pk.classList.remove('on');d.style.opacity=1})});}
+// scramble nav
+const CH='abcdefghijklmnopqrstuvwxyz';$$('.menu a').forEach(a=>{const o=a.textContent;a.addEventListener('mouseenter',()=>{let i=0;const iv=setInterval(()=>{a.textContent=o.split('').map((c,k)=>k<i?o[k]:CH[Math.random()*26|0]).join('');i+=1/2;if(i>o.length){clearInterval(iv);a.textContent=o}},30)})});
+// terminal
+(()=>{const out=$('#tout'),inp=$('#tin');if(!out)return;const hist=[];let hi=0;
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const P={talkcut:'https://github.com/Liz0511/talkcut','our-dev-wall':'https://github.com/Liz0511/our-dev-wall',workbook:'https://github.com/Liz0511/workbook'};
+const C={
+ help:()=>'available commands:\n  <span class="u">whoami</span>      who is Liza\n  <span class="u">skills</span>      languages & tools\n  <span class="u">projects</span>    things I have built\n  <span class="u">open</span> &lt;name&gt; open a project on GitHub\n  <span class="u">github</span>      my GitHub profile\n  <span class="u">contact</span>     how to reach me\n  <span class="u">hire</span>        ;)\n  <span class="u">clear</span>       clear the screen',
+ whoami:()=>'Liza Wilson Dsouza\nstudent developer · Goa, India\nNewton School of Technology\nopen to internships & open source',
+ skills:()=>'languages  Python · JavaScript · HTML5 · CSS3\ntools      Git · GitHub · GitHub Pages · VS Code\nexploring  Whisper · local AI tools · open source',
+ projects:()=>Object.keys(P).map(k=>`  <span class="u">${k}</span>`).join('\n')+'\n<span class="m">type "open talkcut" to view one</span>',
+ open:a=>{const u=P[a];if(!u)return`no project called "${esc(a||'')}". try: ${Object.keys(P).join(', ')}`;window.open(u,'_blank','noopener');return`opening <a href="${u}" target="_blank" rel="noopener">${u}</a>`},
+ github:()=>{window.open('https://github.com/Liz0511','_blank','noopener');return'opening <a href="https://github.com/Liz0511" target="_blank" rel="noopener">github.com/Liz0511</a>'},
+ contact:()=>'the fastest way to reach me: <a href="https://github.com/Liz0511" target="_blank" rel="noopener">github.com/Liz0511</a>',
+ hire:()=>'great choice. sending you to my GitHub, say hi there ✦',
+ sudo:()=>'nice try.',ls:()=>'about  skills  projects  contact',date:()=>new Date().toString(),
+};
+function print(h){out.insertAdjacentHTML('beforeend',h+'\n');out.scrollTop=out.scrollHeight}
+function run(raw){const v=raw.trim();print(`<span class="m">$</span> <span class="u">${esc(v)}</span>`);if(!v)return;hist.push(v);hi=hist.length;
+ const [c,...r]=v.split(/\s+/),cmd=c.toLowerCase();if(cmd==='clear'){out.innerHTML='';return}
+ if(cmd==='hire'){print(C.hire());setTimeout(()=>C.github(),700);return}
+ print(C[cmd]?C[cmd](r.join(' ').toLowerCase()):`command not found: ${esc(cmd)}. type <span class="u">help</span>`)}
+print('<span class="m">welcome! type</span> <span class="u">help</span> <span class="m">to see what I can do.</span>');
+inp.addEventListener('keydown',e=>{if(e.key==='Enter'){run(inp.value);inp.value=''}else if(e.key==='ArrowUp'&&hi>0){inp.value=hist[--hi];e.preventDefault()}else if(e.key==='ArrowDown'){hi=Math.min(hist.length,hi+1);inp.value=hist[hi]||''}});
+$('#term').addEventListener('click',()=>inp.focus({preventScroll:true}));
+$$('.chips button').forEach(b=>b.onclick=()=>run(b.dataset.c));
+addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==inp){e.preventDefault();$('#terminal').scrollIntoView({behavior:'smooth'});setTimeout(()=>inp.focus({preventScroll:true}),500)}});})();
 </script>
 </body>
 </html>
